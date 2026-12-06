@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Remove common tracking parameters from links without sending them anywhere.">
+  <title>Untrack — clean up shared links</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topline">
+      <a class="wordmark" href="./" aria-label="Untrack home"><span class="mark" aria-hidden="true">↗</span> untrack</a>
+      <span class="local-note"><span class="dot" aria-hidden="true"></span> Runs in your browser</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">A small link utility</p>
+      <h1 id="page-title">Share the link.<br><em>Skip the baggage.</em></h1>
+      <p class="lede">Paste text with links. Untrack removes common campaign and click-tracking parameters while keeping the rest of each URL intact.</p>
+    </section>
+
+    <section class="workbench" aria-label="Link cleaner">
+      <div class="pane">
+        <label for="input">Your text and links</label>
+        <textarea id="input" placeholder="Paste a link or a paragraph containing links…" spellcheck="false"></textarea>
+      </div>
+      <div class="actions">
+        <button id="clean" class="primary" type="button">Clean links <span aria-hidden="true">→</span></button>
+        <span id="status" role="status" aria-live="polite">Nothing is uploaded or saved.</span>
+      </div>
+      <div class="pane result-pane">
+        <div class="result-label"><label for="output">Cleaned text</label><button id="copy" class="text-button" type="button" disabled>Copy result</button></div>
+        <textarea id="output" placeholder="Your cleaned text will appear here…" readonly></textarea>
+      </div>
+    </section>
+
+    <footer>
+      <p>Only known tracking parameters are removed. Useful query parameters and URL fragments are kept.</p>
+      <button id="clear" class="clear-button" type="button">Clear</button>
+    </footer>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
